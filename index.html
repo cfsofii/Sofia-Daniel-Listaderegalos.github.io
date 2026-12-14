@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sofía & Daniel · Lista de regalos</title>
+<meta name="claude:search" content="Lista de regalos del matrimonio de Sofía y Daniel, el 9 de abril de 2027. Los invitados eligen un regalo o un aporte libre y ven los datos para transferir. Diseño elegante en crema y borgoña, también conocido como página de boda o registro de regalos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  // Paleta y tipografías (cambia aquí los colores si quieres)
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#f5edd9', wine: '#6d120e' },
+    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['Lato', 'sans-serif'] }
+  } } };
+</script>
+<style>
+  :root { box-sizing: border-box; color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { background: #f5edd9; color: #6d120e; font-family: Lato, sans-serif; }
+  :focus-visible { outline: 2px solid #6d120e; outline-offset: 3px; }
+
+  /* Entrada del héroe (única animación automática) */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .9s ease-out both; }
+  .rise-2 { animation-delay: .25s; } .rise-3 { animation-delay: .5s; }
+
+  /* Botones */
+  .btn { background: #6d120e; color: #f5edd9; transition: background .25s, transform .25s; }
+  .btn:hover { background: #4a0c09; transform: translateY(-2px); }
+  .btn-line { border: 1px solid #6d120e; transition: background .25s, color .25s; }
+  .btn-line:hover { background: #6d120e; color: #f5edd9; }
+
+  /* Filtros */
+  .chip { border: 1px solid #6d120e; transition: background .25s, color .25s; }
+  .chip:hover, .chip[aria-pressed="true"] { background: #6d120e; color: #f5edd9; }
+
+  /* Tarjetas */
+  .card { background: #fbf6e8; border: 1px solid rgba(109,18,14,.2); transition: transform .35s, box-shadow .35s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 30px -20px rgba(109,18,14,.5); }
+  .bar { background: rgba(109,18,14,.15); } .bar > span { display: block; height: 100%; background: #6d120e; transition: width .8s; }
+
+  .field { background: #fbf6e8; border: 1px solid rgba(109,18,14,.35); }
+  .field::placeholder { color: rgba(109,18,14,.5); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 1. PORTADA ========== -->
+<header class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+  <div class="w-full max-w-4xl text-center border border-wine/40 p-2">
+    <div class="border border-wine/40 px-5 py-16 sm:py-24">
+      <!-- NOMBRES DE LOS NOVIOS -->
+      <h1 class="font-serif leading-[.95] rise">
+        <span class="block text-6xl sm:text-8xl md:text-9xl">Sofía</span>
+        <span class="block text-3xl sm:text-5xl italic font-normal my-2 sm:my-4">&</span>
+        <span class="block text-6xl sm:text-8xl md:text-9xl">Daniel</span>
+      </h1>
+      <!-- FECHA DEL MATRIMONIO -->
+      <p class="font-serif italic text-xl sm:text-2xl mt-10 rise rise-2 flex items-center justify-center gap-4">
+        <span class="h-px w-10 bg-wine/50"></span>09 de abril de 2027<span class="h-px w-10 bg-wine/50"></span>
+      </p>
+      <!-- MENSAJE DE BIENVENIDA (reemplaza el texto) -->
+      <p class="max-w-xl mx-auto mt-8 text-base sm:text-lg leading-relaxed font-light rise rise-3">
+        ¡Nos casamos! Tu presencia es nuestro mejor regalo, pero si deseas ayudarnos a comenzar esta nueva etapa o aportar a nuestra luna de miel, aquí te dejamos algunas ideas.
+      </p>
+      <a href="#regalos" class="btn inline-block mt-10 px-8 py-3 rounded-full text-sm tracking-wide rise rise-3">Ver lista de regalos</a>
+    </div>
+  </div>
+</header>
+
+<!-- ========== SECCIÓN: REGALOS ANÓNIMOS ========== -->
+<section class="px-5 py-16 sm:py-20 border-y border-wine/20 bg-[#efe3c4]" aria-labelledby="ocultos-titulo">
+  <div class="max-w-5xl mx-auto">
+    <h2 id="ocultos-titulo" class="font-serif text-3xl sm:text-4xl text-center">Regalos anónimos y sin obligación</h2>
+    <div class="grid gap-10 sm:grid-cols-2 max-w-3xl mx-auto mt-12 text-center sm:text-left">
+      <!-- Puedes editar estos dos textos libremente -->
+      <div class="sm:border-t sm:border-wine/40 sm:pt-5">
+        <h3 class="font-serif text-xl mb-2">No sabremos quién regaló qué</h3>
+        <p class="font-light leading-relaxed">Los novios no sabremos quién eligió cada regalo. Lo recibiremos con el mismo cariño.</p>
+      </div>
+      <div class="sm:border-t sm:border-wine/40 sm:pt-5">
+        <h3 class="font-serif text-xl mb-2">Nunca es una obligación</h3>
+        <p class="font-light leading-relaxed">Que vengas a celebrar con nosotros ya es suficiente. Regalar es totalmente opcional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2 y 3. FILTROS + CATÁLOGO ========== -->
+<main id="regalos" class="px-5 py-16 sm:py-24 max-w-6xl mx-auto">
+  <h2 class="font-serif text-3xl sm:text-5xl text-center">Lista de regalos</h2>
+
+  <div id="filtros" class="flex flex-wrap justify-center gap-3 mt-10" role="group" aria-label="Filtrar regalos por categoría">
+    <button class="chip px-5 py-2 rounded-full text-sm" data-cat="todos" aria-pressed="true">Todos</button>
+    <button class="chip px-5 py-2 rounded-full text-sm" data-cat="luna" aria-pressed="false">Luna de miel</button>
+    <button class="chip px-5 py-2 rounded-full text-sm" data-cat="hogar" aria-pressed="false">Hogar</button>
+    <button class="chip px-5 py-2 rounded-full text-sm" data-cat="exp" aria-pressed="false">Experiencias</button>
+  </div>
+
+  <div id="grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mt-12"></div>
+</main>
+
+<footer class="text-center py-10 border-t border-wine/20 font-serif italic">Sofía & Daniel · 09.04.2027</footer>
+
+<!-- ========== 4. MODAL DE REGALO ========== -->
+<div id="modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-wine/60 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+  <div class="bg-cream w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-6 sm:p-8 relative">
+    <button id="mCerrar" class="absolute top-3 right-4 text-3xl leading-none" aria-label="Cerrar">&times;</button>
+
+    <p class="text-sm font-light">Tu regalo</p>
+    <h3 id="mTitulo" class="font-serif text-2xl sm:text-3xl pr-8"></h3>
+    <p id="mMonto" class="font-serif italic text-xl mt-1"></p>
+
+    <!-- Dedicatoria opcional -->
+    <div class="mt-6">
+      <p class="font-bold text-sm mb-2">Deja un mensaje (opcional)</p>
+      <input id="dNombre" type="text" placeholder="Tu nombre (opcional)" class="field w-full px-4 py-2.5 rounded-lg mb-3">
+      <textarea id="dMsg" rows="3" placeholder="Escribe unas palabras para nosotros" class="field w-full px-4 py-2.5 rounded-lg"></textarea>
+      <button id="dEnviar" class="btn-line w-full mt-3 px-5 py-2.5 rounded-full text-sm disabled:opacity-60">Escribir mensaje por correo</button>
+      <p id="dEstado" class="text-sm font-bold mt-2" role="status" aria-live="polite"></p>
+      <p class="text-xs font-light mt-2">El mensaje no incluye qué regalo elegiste. Se envía desde tu aplicación de correo.</p>
+    </div>
+
+    <!-- Datos para transferir -->
+    <div class="mt-8 pt-6 border-t border-wine/20">
+      <h4 class="font-serif text-xl mb-2">Transferencia</h4>
+      <p class="font-light text-sm mb-4">Transfiere directamente a esta cuenta desde la app de tu banco.</p>
+      <dl id="datosCuenta" class="text-sm divide-y divide-wine/15 border border-wine/20 rounded-lg bg-[#fbf6e8]"></dl>
+      <button id="copiar" class="btn w-full mt-4 px-6 py-3 rounded-full" aria-live="polite">Copiar datos</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN — EDITA SOLO ESTA SECCIÓN
+   ===================================================== */
+const CONFIG = {
+  // Correo donde llegan los mensajes opcionales (se abre la app de correo del invitado).
+  correo: 's.p.contreras.figueroa@gmail.com',
+
+  // Cuenta para transferencias (sección "Transferencia" del modal).
+  // Cada línea aparece en pantalla y se incluye en "Copiar datos".
+  cuenta: {
+    'Nombre titular': 'Luis Martinez',
+    'RUT': '25.506.222-0',
+    'Banco': 'Banco de Chile',
+    'Tipo de cuenta': 'Cuenta Vista',
+    'Número de cuenta': '00-021-03251-35',
+    'Correo': 'luisfer31@yahoo.com'
+  }
+};
+
+/* =====================================================
+   REGALOS — cat: 'luna' | 'hogar' | 'exp'
+   amount = monto sugerido en CLP (null = monto libre, el invitado elige cuánto)
+   goal / raised = SOLO para regalos grupales (meta y lo reunido, en CLP);
+                   si no es grupal, bórralos y no se muestra la barra
+   ===================================================== */
+const GIFTS = [
+  { id: 1, cat: 'exp', title: 'Desayuno para dos', desc: 'Un desayuno tranquilo para empezar el día juntos.', amount: 15000 },
+  { id: 2, cat: 'exp', title: 'Almuerzo especial', desc: 'Un almuerzo para disfrutar con calma durante el viaje.', amount: 20000 },
+  { id: 3, cat: 'exp', title: 'Cena romántica', desc: 'Una cena para dos en un lugar especial.', amount: 25000 },
+  { id: 4, cat: 'exp', title: 'Brunch para dos', desc: 'Un brunch largo, de esos que no tienen apuro.', amount: 20000 },
+  { id: 5, cat: 'exp', title: 'Una salida por un café', desc: 'Un café para recargar energías entre paseo y paseo.', amount: 15000 },
+  { id: 6, cat: 'exp', title: 'Entradas a un espectáculo', desc: 'Una función para vivir una noche diferente.', amount: 25000 },
+  { id: 7, cat: 'exp', title: 'Visita a un museo', desc: 'Una tarde recorriendo arte e historia.', amount: 20000 },
+  { id: 8, cat: 'exp', title: 'Una actividad para dos', desc: 'Una actividad que elegiremos juntos en el viaje.', amount: 15000 },
+  { id: 9, cat: 'exp', title: 'Una botella para brindar', desc: 'Un brindis para celebrar que ya estamos casados.', amount: 20000 },
+  { id: 10, cat: 'luna', title: 'Recuerdos de nuestra luna de miel', desc: 'Para llevarnos un recuerdo de cada lugar.', amount: 20000 },
+  { id: 11, cat: 'exp', title: 'Una salida a comer', desc: 'Una comida rica en algún rincón que descubramos.', amount: 15000 },
+  { id: 12, cat: 'exp', title: 'Aporte para nuestras experiencias', desc: 'Suma a todo lo que queremos vivir juntos.', amount: 25000 },
+  { id: 13, cat: 'luna', title: 'Un aporte a elección', desc: 'El monto que quieras regalar. No existe un mínimo, ¡cualquier aporte será bienvenido!', amount: null },
+  { id: 14, cat: 'hogar', title: 'Juego de toallas', desc: 'Toallas suaves para estrenar nuestro baño.', amount: 25000 },
+  { id: 15, cat: 'hogar', title: 'Set de sábanas', desc: 'Sábanas para descansar en nuestra primera cama juntos.', amount: 25000 },
+  { id: 16, cat: 'hogar', title: 'Tabla para picar y servir', desc: 'Para recibir a la familia y a los amigos en casa.', amount: 15000 },
+  { id: 17, cat: 'hogar', title: 'Accesorios para la cocina', desc: 'Utensilios para cocinar juntos todos los días.', amount: 15000 },
+  { id: 18, cat: 'hogar', title: 'Set de organizadores', desc: 'Para mantener cada cosa en su lugar.', amount: 20000 },
+  { id: 19, cat: 'hogar', title: 'Para electrodomésticos', desc: 'Un aporte para equipar nuestra cocina con lo que nos falta.', amount: 20000 },
+  { id: 20, cat: 'hogar', title: 'Accesorios para nuestro dormitorio', desc: 'Detalles para hacer de nuestro dormitorio un lugar acogedor.', amount: 25000 },
+  { id: 21, cat: 'hogar', title: 'Un aporte para nuestro hogar', desc: 'Elige el monto para ayudarnos a equipar nuestro nuevo hogar. No hay mínimo, ¡cualquier aporte será bienvenido!', amount: null }
+];
+
+/* =====================================================
+   LÓGICA (no necesitas tocar desde aquí)
+   ===================================================== */
+const CAT = { luna: 'Luna de miel', hogar: 'Hogar', exp: 'Experiencias' };
+const clp = n => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(n);
+const $ = id => document.getElementById(id);
+let actual = null, lastFocus = null;
+
+// --- Catálogo ---
+function render(cat = 'todos') {
+  $('grid').innerHTML = GIFTS.filter(g => cat === 'todos' || g.cat === cat).map(g => {
+    const pct = g.goal ? Math.min(100, Math.round(g.raised / g.goal * 100)) : 0;
+    return `
+    <article class="card rounded-xl overflow-hidden flex flex-col">
+      <div class="h-1.5 bg-wine"></div>
+      <div class="p-5 flex flex-col flex-1">
+        <p class="text-sm font-light">${CAT[g.cat]}</p>
+        <h3 class="font-serif text-2xl mt-1">${g.title}</h3>
+        <p class="font-light leading-relaxed mt-2 flex-1">${g.desc}</p>
+        ${g.goal ? `
+        <div class="mt-4">
+          <div class="bar h-2 rounded-full overflow-hidden" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+          <p class="text-xs mt-1.5 font-light">${pct}% reunido · ${clp(g.raised)} de ${clp(g.goal)}</p>
+        </div>` : ''}
+        <div class="flex items-center justify-between mt-5">
+          <p>${g.amount ? `<span class="text-xs font-light block">Aporte sugerido</span><span class="font-serif text-xl">${clp(g.amount)}</span>` : `<span class="text-xs font-light block">Monto</span><span class="font-serif text-xl">A tu elección</span>`}</p>
+          <button class="btn px-6 py-2.5 rounded-full text-sm" data-gift="${g.id}">Regalar</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+render();
+
+$('filtros').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  document.querySelectorAll('#filtros .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  render(b.dataset.cat);
+});
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-gift]'); if (b) abrir(+b.dataset.gift);
+});
+
+// --- Modal ---
+function abrir(id) {
+  actual = GIFTS.find(g => g.id === id); lastFocus = document.activeElement;
+  $('mTitulo').textContent = actual.title;
+  $('mMonto').textContent = actual.amount ? clp(actual.amount) : 'Tú eliges el monto';
+  $('dNombre').value = ''; $('dMsg').value = ''; $('dEstado').textContent = '';
+  $('datosCuenta').innerHTML = Object.entries(CONFIG.cuenta).map(([k, v]) =>
+    `<div class="flex justify-between gap-4 px-4 py-2.5"><dt class="font-light">${k}</dt><dd class="font-bold text-right break-all">${v}</dd></div>`).join('');
+  $('copiar').textContent = 'Copiar datos';
+  $('modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  $('mCerrar').focus();
+}
+function cerrar() {
+  $('modal').classList.add('hidden'); document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+$('mCerrar').onclick = cerrar;
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) cerrar(); });
+
+// Mensaje opcional → abre la app de correo del invitado con el texto listo (no incluye el regalo)
+$('dEnviar').onclick = () => {
+  const msg = $('dMsg').value.trim();
+  if (!msg) { $('dMsg').focus(); return; }
+  const nombre = $('dNombre').value.trim();
+  const cuerpo = msg + (nombre ? '\n\n— ' + nombre : '');
+  const a = document.createElement('a');
+  a.href = 'mailto:' + CONFIG.correo + '?subject=' + encodeURIComponent('Mensaje para Sofía y Daniel') + '&body=' + encodeURIComponent(cuerpo);
+  a.target = '_blank'; a.rel = 'noopener';
+  a.click();
+  $('dEstado').textContent = 'Se abrirá tu aplicación de correo con el mensaje listo para enviar.';
+};
+
+// Copiar datos de transferencia
+$('copiar').onclick = async () => {
+  const texto = Object.entries(CONFIG.cuenta).map(([k, v]) => `${k}: ${v}`).join('\n') + (actual.amount ? `\nMonto: ${clp(actual.amount)}` : '');
+  try { await navigator.clipboard.writeText(texto); }
+  catch { const t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  $('copiar').textContent = '¡Copiado!';
+  setTimeout(() => $('copiar').textContent = 'Copiar datos', 2200);
+};
+</script>
+</body>
+</html>
